@@ -111,10 +111,21 @@ export const CentralMoneyCharts = ({ data }) => {
   members.forEach(m => {
     runningTotals[m.name] = { called: 0, collected: 0, outstanding: 0, withdrawn: 0, borrowed: 0, returned: 0, outstandingReturn: 0 };
   });
+  const cumulativeTotals = { called: 0, collected: 0, outstanding: 0, withdrawn: 0, borrowed: 0, returned: 0, outstandingReturn: 0 };
 
   const chartData = timelineData.map(item => {
     const row = { name: item.displayTime };
     let totalForMetric = 0;
+
+    if (item._totals) {
+      cumulativeTotals.called += (item._totals.called || 0);
+      cumulativeTotals.collected += (item._totals.collected || 0);
+      cumulativeTotals.outstanding += (item._totals.outstanding || 0);
+      cumulativeTotals.withdrawn += (item._totals.withdrawn || 0);
+      cumulativeTotals.borrowed += (item._totals.borrowed || 0);
+      cumulativeTotals.returned += (item._totals.returned || 0);
+      cumulativeTotals.outstandingReturn += (item._totals.outstandingReturn || 0);
+    }
     
     // Process Lines and Bars (Members)
     members.forEach(m => {
@@ -146,6 +157,7 @@ export const CentralMoneyCharts = ({ data }) => {
     });
     
     row.totalTrend = totalForMetric;
+    row.netBalance = (cumulativeTotals.collected + cumulativeTotals.returned) - (cumulativeTotals.withdrawn + cumulativeTotals.borrowed);
     
     return row;
   });
@@ -405,9 +417,17 @@ export const CentralMoneyCharts = ({ data }) => {
               })}
             </div>
             
-            <div style={{ marginTop: '0.5rem', paddingTop: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f1f5f9', padding: '0.4rem 0.7rem', borderRadius: 'var(--radius-md)' }}>
-              <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดรวม (เส้นแนวโน้ม):</span>
-              <span style={{ fontWeight: '800', fontSize: '1.1rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
+            <div style={{ marginTop: '0.25rem', background: '#f1f5f9', padding: '0.25rem 0.5rem', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดรวม (เส้นแนวโน้ม):</span>
+                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.2rem', borderTop: '1px dashed #cbd5e1' }}>
+                <span style={{ fontWeight: 'bold', color: '#15803d', fontSize: '0.8rem' }}>ยอดคงเหลือสุทธิ:</span>
+                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: popupData.rowData.netBalance >= 0 ? '#15803d' : '#dc2626' }}>
+                  {formatCurrency(popupData.rowData.netBalance)}
+                </span>
+              </div>
             </div>
           </div>
         </div>

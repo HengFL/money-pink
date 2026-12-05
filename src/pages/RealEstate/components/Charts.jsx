@@ -114,6 +114,7 @@ export const Charts = ({ data }) => {
   const chartData = timelineData.map(item => {
     const row = { name: item.displayTime };
     let totalForMetric = 0;
+    let totalPaid = 0;
     
     // Process Lines and Bars (Members)
     members.forEach(m => {
@@ -145,9 +146,11 @@ export const Charts = ({ data }) => {
          metricVal = runningTotals[m.name][selectedMetricKey];
        }
        totalForMetric += metricVal;
+       totalPaid += runningTotals[m.name].paid;
     });
     
     row.totalTrend = totalForMetric;
+    row.totalPaid = totalPaid;
     
     return row;
   });
@@ -400,9 +403,15 @@ export const Charts = ({ data }) => {
               })}
             </div>
             
-            <div style={{ marginTop: '0.5rem', paddingTop: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#f1f5f9', padding: '0.4rem 0.7rem', borderRadius: 'var(--radius-md)' }}>
-              <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดรวม (เส้นแนวโน้ม):</span>
-              <span style={{ fontWeight: '800', fontSize: '1.1rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
+            <div style={{ marginTop: '0.25rem', background: '#f1f5f9', padding: '0.25rem 0.5rem', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดรวม (เส้นแนวโน้ม):</span>
+                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.2rem', borderTop: '1px dashed #cbd5e1' }}>
+                <span style={{ fontWeight: 'bold', color: '#15803d', fontSize: '0.8rem' }}>ยอดจ่ายทั้งหมด:</span>
+                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: '#15803d' }}>{formatCurrency(popupData.rowData.totalPaid)}</span>
+              </div>
             </div>
           </div>
         </div>

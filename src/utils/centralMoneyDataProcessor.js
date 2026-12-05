@@ -83,40 +83,43 @@ export const processCentralMoneyData = (rawData, selectedYear = 'All') => {
     totals.returned += returned;
     totals.outstandingReturn += outstandingReturn;
 
-    if (!memberName) return;
+    const hasAnyValue = called || collected || outstanding || withdrawn || borrowed || returned || outstandingReturn;
+    if (!memberName && !hasAnyValue) return;
 
-    if (!memberMap.has(memberName)) {
-      memberMap.set(memberName, {
-        name: memberName,
-        totals: {
-          called: 0, collected: 0, outstanding: 0,
-          withdrawn: 0, borrowed: 0, returned: 0, outstandingReturn: 0
-        },
-        statuses: {
-          'จ่ายแล้ว': 0, 'ค้างจ่าย': 0, 'อื่นๆ': 0
-        },
-        transactions: []
-      });
+    if (memberName) {
+      if (!memberMap.has(memberName)) {
+        memberMap.set(memberName, {
+          name: memberName,
+          totals: {
+            called: 0, collected: 0, outstanding: 0,
+            withdrawn: 0, borrowed: 0, returned: 0, outstandingReturn: 0
+          },
+          statuses: {
+            'จ่ายแล้ว': 0, 'ค้างจ่าย': 0, 'อื่นๆ': 0
+          },
+          transactions: []
+        });
+      }
+
+      const memberData = memberMap.get(memberName);
+
+      memberData.totals.called += called;
+      memberData.totals.collected += collected;
+      memberData.totals.outstanding += outstanding;
+      memberData.totals.withdrawn += withdrawn;
+      memberData.totals.borrowed += borrowed;
+      memberData.totals.returned += returned;
+      memberData.totals.outstandingReturn += outstandingReturn;
+
+      if (status === 'จ่ายแล้ว') memberData.statuses['จ่ายแล้ว'] += 1;
+      else if (status === 'ค้างจ่าย' || status === 'ค้าง') memberData.statuses['ค้างจ่าย'] += 1;
+      else if (status) {
+        if (!memberData.statuses[status]) memberData.statuses[status] = 0;
+        memberData.statuses[status] += 1;
+      }
+
+      memberData.transactions.push(item);
     }
-
-    const memberData = memberMap.get(memberName);
-
-    memberData.totals.called += called;
-    memberData.totals.collected += collected;
-    memberData.totals.outstanding += outstanding;
-    memberData.totals.withdrawn += withdrawn;
-    memberData.totals.borrowed += borrowed;
-    memberData.totals.returned += returned;
-    memberData.totals.outstandingReturn += outstandingReturn;
-
-    if (status === 'จ่ายแล้ว') memberData.statuses['จ่ายแล้ว'] += 1;
-    else if (status === 'ค้างจ่าย' || status === 'ค้าง') memberData.statuses['ค้างจ่าย'] += 1;
-    else if (status) {
-      if (!memberData.statuses[status]) memberData.statuses[status] = 0;
-      memberData.statuses[status] += 1;
-    }
-
-    memberData.transactions.push(item);
 
     // Calculate timeline data (Year or Month) for the chart
     // Primary: use source_year (ค.ศ.) and เดือน (Thai full month)
@@ -153,20 +156,35 @@ export const processCentralMoneyData = (rawData, selectedYear = 'All') => {
 
     if (timeKey) {
       if (!monthlyMap.has(timeKey)) {
-        monthlyMap.set(timeKey, { timeKey, displayTime });
+        monthlyMap.set(timeKey, {
+          timeKey,
+          displayTime,
+          _totals: { called: 0, collected: 0, outstanding: 0, withdrawn: 0, borrowed: 0, returned: 0, outstandingReturn: 0 }
+        });
       }
       
       const mData = monthlyMap.get(timeKey);
-      if (!mData[memberName]) {
-        mData[memberName] = { called: 0, collected: 0, outstanding: 0, borrowed: 0, returned: 0, outstandingReturn: 0 };
+      mData._totals.called += called;
+      mData._totals.collected += collected;
+      mData._totals.outstanding += outstanding;
+      mData._totals.withdrawn += withdrawn;
+      mData._totals.borrowed += borrowed;
+      mData._totals.returned += returned;
+      mData._totals.outstandingReturn += outstandingReturn;
+
+      if (memberName) {
+        if (!mData[memberName]) {
+          mData[memberName] = { called: 0, collected: 0, outstanding: 0, withdrawn: 0, borrowed: 0, returned: 0, outstandingReturn: 0 };
+        }
+        
+        mData[memberName].called += called;
+        mData[memberName].collected += collected;
+        mData[memberName].outstanding += outstanding;
+        mData[memberName].withdrawn += withdrawn;
+        mData[memberName].borrowed += borrowed;
+        mData[memberName].returned += returned;
+        mData[memberName].outstandingReturn += outstandingReturn;
       }
-      
-      mData[memberName].called += called;
-      mData[memberName].collected += collected;
-      mData[memberName].outstanding += outstanding;
-      mData[memberName].borrowed += borrowed;
-      mData[memberName].returned += returned;
-      mData[memberName].outstandingReturn += outstandingReturn;
     }
   });
 
