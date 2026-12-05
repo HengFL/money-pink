@@ -3,7 +3,7 @@ import { formatCurrency } from '../../../utils/dataProcessor';
 
 
 export const CentralMoneySummaryCards = ({ totals, growth }) => {
-  const renderGrowth = (value, inverse = false, size = '0.75rem') => {
+  const renderGrowth = (value, inverse = false, size = '0.75rem', customColor = null) => {
     if (value === undefined || value === null) return null;
     const isPositive = value > 0;
     const isNegative = value < 0;
@@ -19,6 +19,10 @@ export const CentralMoneySummaryCards = ({ totals, growth }) => {
     } else {
       color = inverse ? 'rgba(255, 255, 255, 0.7)' : '#64748b';
       icon = '-';
+    }
+
+    if (customColor) {
+      color = customColor;
     }
 
     return (
@@ -39,7 +43,7 @@ export const CentralMoneySummaryCards = ({ totals, growth }) => {
           <h3 style={{ fontSize: '0.75rem', fontWeight: '500' }}>
             <span style={{ color: '#db2777' }}>ยอดคงเหลือสุทธิ</span>
             <span style={{ color: '#94a3b8', margin: '0 0.3rem' }}>/</span>
-            <span style={{ color: '#64748b' }}>ยอดคงเหลือเก็บจริง</span>
+            <span style={{ color: '#475569' }}>ยอดคงเหลือเก็บจริง</span>
           </h3>
           <div style={{ padding: '0.5rem', backgroundColor: '#fdf2f8', borderRadius: 'var(--radius-full)' }}>
             <i className="fa-solid fa-piggy-bank" style={{ fontSize: '20px', color: '#db2777' }}></i>
@@ -50,7 +54,7 @@ export const CentralMoneySummaryCards = ({ totals, growth }) => {
             {formatCurrency(balance)}
           </span>
           <span style={{ color: '#94a3b8', fontSize: '0.75rem', fontWeight: '400' }}>/</span>
-          <span style={{ fontSize: '0.75rem', fontWeight: '600', color: balanceExcludingOutstanding >= 0 ? '#64748b' : '#dc2626' }}>
+          <span style={{ fontSize: '0.75rem', fontWeight: '600', color: balanceExcludingOutstanding >= 0 ? '#475569' : '#dc2626' }}>
             {formatCurrency(balanceExcludingOutstanding)}
           </span>
         </div>
@@ -60,7 +64,7 @@ export const CentralMoneySummaryCards = ({ totals, growth }) => {
             {growth.balance !== undefined && growth.balance !== null && growth.balanceExcludingOutstanding !== undefined && growth.balanceExcludingOutstanding !== null && (
               <span style={{ color: '#94a3b8', fontSize: '0.65rem' }}>/</span>
             )}
-            {renderGrowth(growth.balanceExcludingOutstanding, false, '0.65rem')}
+            {renderGrowth(growth.balanceExcludingOutstanding, false, '0.65rem', '#475569')}
           </div>
         )}
       </div>
