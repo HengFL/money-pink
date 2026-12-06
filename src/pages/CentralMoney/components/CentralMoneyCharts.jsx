@@ -158,6 +158,7 @@ export const CentralMoneyCharts = ({ data }) => {
     
     row.totalTrend = totalForMetric;
     row.netBalance = (cumulativeTotals.collected + cumulativeTotals.returned) - (cumulativeTotals.withdrawn + cumulativeTotals.borrowed);
+    row.totalOutstanding = cumulativeTotals.outstanding;
     
     return row;
   });
@@ -419,14 +420,18 @@ export const CentralMoneyCharts = ({ data }) => {
             
             <div style={{ marginTop: '0.25rem', background: '#f1f5f9', padding: '0.25rem 0.5rem', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดรวม (เส้นแนวโน้ม):</span>
-                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดเรียกทั้งหมด:</span>
+                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.2rem', borderTop: '1px dashed #cbd5e1' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 'bold', color: '#15803d', fontSize: '0.8rem' }}>ยอดคงเหลือสุทธิ:</span>
-                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: popupData.rowData.netBalance >= 0 ? '#15803d' : '#dc2626' }}>
+                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: popupData.rowData.netBalance >= 0 ? '#15803d' : '#dc2626' }}>
                   {formatCurrency(popupData.rowData.netBalance)}
                 </span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 'bold', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626', fontSize: '0.8rem' }}>ยอดค้างทั้งหมด:</span>
+                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626' }}>{formatCurrency(popupData.rowData.totalOutstanding)}</span>
               </div>
             </div>
           </div>

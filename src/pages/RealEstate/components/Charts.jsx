@@ -115,6 +115,7 @@ export const Charts = ({ data }) => {
     const row = { name: item.displayTime };
     let totalForMetric = 0;
     let totalPaid = 0;
+    let totalUnpaid = 0;
     
     // Process Lines and Bars (Members)
     members.forEach(m => {
@@ -147,10 +148,12 @@ export const Charts = ({ data }) => {
        }
        totalForMetric += metricVal;
        totalPaid += runningTotals[m.name].paid;
+       totalUnpaid += calculatedUnpaid;
     });
     
     row.totalTrend = totalForMetric;
     row.totalPaid = totalPaid;
+    row.totalUnpaid = totalUnpaid;
     
     return row;
   });
@@ -405,12 +408,16 @@ export const Charts = ({ data }) => {
             
             <div style={{ marginTop: '0.25rem', background: '#f1f5f9', padding: '0.25rem 0.5rem', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดรวม (เส้นแนวโน้ม):</span>
-                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ต้นทุนทั้งหมด:</span>
+                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.2rem', borderTop: '1px dashed #cbd5e1' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 'bold', color: '#15803d', fontSize: '0.8rem' }}>ยอดจ่ายทั้งหมด:</span>
-                <span style={{ fontWeight: '800', fontSize: '0.95rem', color: '#15803d' }}>{formatCurrency(popupData.rowData.totalPaid)}</span>
+                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: '#15803d' }}>{formatCurrency(popupData.rowData.totalPaid)}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 'bold', color: popupData.rowData.totalUnpaid === 0 ? '#94a3b8' : '#dc2626', fontSize: '0.8rem' }}>ค้างจ่ายทั้งหมด:</span>
+                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: popupData.rowData.totalUnpaid === 0 ? '#94a3b8' : '#dc2626' }}>{formatCurrency(popupData.rowData.totalUnpaid)}</span>
               </div>
             </div>
           </div>
