@@ -5,7 +5,7 @@ import { formatCurrency } from '../../../utils/dataProcessor';
 
 export const CentralMoneyCharts = ({ data }) => {
   const { timelineData, members } = data;
-   const [selectedMetric, setSelectedMetric] = useState('ยอดเรียก');
+  const [selectedMetric, setSelectedMetric] = useState('ยอดเรียก');
   const [popupData, setPopupData] = useState(null);
   const [toast, setToast] = useState({ show: false, message: '' });
   const popupRef = useRef(null);
@@ -44,7 +44,7 @@ export const CentralMoneyCharts = ({ data }) => {
         link.download = `central-money-summary-${popupData.label}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
-        
+
         // Restore buttons
         buttons.forEach(btn => btn.style.display = 'flex');
       });
@@ -126,40 +126,40 @@ export const CentralMoneyCharts = ({ data }) => {
       cumulativeTotals.returned += (item._totals.returned || 0);
       cumulativeTotals.outstandingReturn += (item._totals.outstandingReturn || 0);
     }
-    
+
     // Process Lines and Bars (Members)
     members.forEach(m => {
-       if (item[m.name]) {
-         runningTotals[m.name].called += (item[m.name].called || 0);
-         runningTotals[m.name].collected += (item[m.name].collected || 0);
-         runningTotals[m.name].outstanding += (item[m.name].outstanding || 0);
-         runningTotals[m.name].withdrawn += (item[m.name].withdrawn || 0);
-         runningTotals[m.name].borrowed += (item[m.name].borrowed || 0);
-         runningTotals[m.name].returned += (item[m.name].returned || 0);
-         runningTotals[m.name].outstandingReturn += (item[m.name].outstandingReturn || 0);
-       }
-       
-       // Stacked Bar values for this member
-       row[`${m.name}_called`] = runningTotals[m.name].called;
-       row[`${m.name}_collected`] = runningTotals[m.name].collected;
-       row[`${m.name}_outstanding`] = runningTotals[m.name].outstanding;
-       row[`${m.name}_borrowed`] = runningTotals[m.name].borrowed;
-       row[`${m.name}_returned`] = runningTotals[m.name].returned;
-       row[`${m.name}_outstandingReturn`] = runningTotals[m.name].outstandingReturn;
+      if (item[m.name]) {
+        runningTotals[m.name].called += (item[m.name].called || 0);
+        runningTotals[m.name].collected += (item[m.name].collected || 0);
+        runningTotals[m.name].outstanding += (item[m.name].outstanding || 0);
+        runningTotals[m.name].withdrawn += (item[m.name].withdrawn || 0);
+        runningTotals[m.name].borrowed += (item[m.name].borrowed || 0);
+        runningTotals[m.name].returned += (item[m.name].returned || 0);
+        runningTotals[m.name].outstandingReturn += (item[m.name].outstandingReturn || 0);
+      }
 
-       let metricVal = 0;
-       if (selectedMetricKey === 'all') {
-         metricVal = runningTotals[m.name].called + runningTotals[m.name].withdrawn + runningTotals[m.name].borrowed;
-       } else {
-         metricVal = runningTotals[m.name][selectedMetricKey];
-       }
-       totalForMetric += metricVal;
+      // Stacked Bar values for this member
+      row[`${m.name}_called`] = runningTotals[m.name].called;
+      row[`${m.name}_collected`] = runningTotals[m.name].collected;
+      row[`${m.name}_outstanding`] = runningTotals[m.name].outstanding;
+      row[`${m.name}_borrowed`] = runningTotals[m.name].borrowed;
+      row[`${m.name}_returned`] = runningTotals[m.name].returned;
+      row[`${m.name}_outstandingReturn`] = runningTotals[m.name].outstandingReturn;
+
+      let metricVal = 0;
+      if (selectedMetricKey === 'all') {
+        metricVal = runningTotals[m.name].called + runningTotals[m.name].withdrawn + runningTotals[m.name].borrowed;
+      } else {
+        metricVal = runningTotals[m.name][selectedMetricKey];
+      }
+      totalForMetric += metricVal;
     });
-    
+
     row.totalTrend = totalForMetric;
     row.netBalance = (cumulativeTotals.collected + cumulativeTotals.returned) - (cumulativeTotals.withdrawn + cumulativeTotals.borrowed);
     row.totalOutstanding = cumulativeTotals.outstanding;
-    
+
     return row;
   });
 
@@ -204,7 +204,7 @@ export const CentralMoneyCharts = ({ data }) => {
       toolbar: { show: false },
       fontFamily: 'inherit',
       events: {
-        click: function(event, chartContext, config) {
+        click: function (event, chartContext, config) {
           if (config.dataPointIndex !== undefined && config.dataPointIndex !== -1) {
             const data = chartData[config.dataPointIndex];
             if (data) {
@@ -254,7 +254,7 @@ export const CentralMoneyCharts = ({ data }) => {
     tooltip: {
       shared: true,
       intersect: false,
-      y: { formatter: function (y) { if(typeof y !== "undefined") { return  "฿" + y.toFixed(0); } return y; } }
+      y: { formatter: function (y) { if (typeof y !== "undefined") { return "฿" + y.toFixed(0); } return y; } }
     },
     legend: { show: false },
     plotOptions: {
@@ -291,56 +291,56 @@ export const CentralMoneyCharts = ({ data }) => {
 
   return (
     <>
-    <div className="bg-card animate-fade-in" style={{ position: 'relative', zIndex: 50, animationDelay: '0.6s', marginTop: '0', marginBottom: 'var(--spacing-xl)', padding: 'var(--spacing-lg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-sm)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-md)', flexWrap: 'wrap', gap: '1rem' }}>
-        <h2 style={{ fontSize: '0.875rem', fontWeight: '600', margin: 0, color: 'var(--text-secondary)' }}>ตัวชี้วัดแนวโน้ม</h2>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--bg-main)', padding: '0.4rem 0.75rem', borderRadius: 'var(--radius-full)', border: '1px solid var(--border-color)' }}>
-          <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>เส้นแนวโน้ม:</span>
-          <select 
-            value={selectedMetric} 
-            onChange={(e) => setSelectedMetric(e.target.value)}
-            style={{
-              background: 'transparent',
-              color: 'var(--text-primary)',
-              border: 'none',
-              outline: 'none',
-              fontWeight: '600',
-              fontSize: '1rem',
-              cursor: 'pointer'
-            }}
-          >
-            <option value="ทั้งหมด" style={{ color: '#000' }}>ทั้งหมด</option>
-            <option value="ยอดเรียก" style={{ color: '#000' }}>ยอดเรียก</option>
-            <option value="ยอดเก็บ" style={{ color: '#000' }}>ยอดเก็บ</option>
-            <option value="ยอดค้าง" style={{ color: '#000' }}>ยอดค้าง</option>
-            <option value="ยอดเบิกเงิน" style={{ color: '#000' }}>ยอดเบิกเงิน</option>
-            <option value="ยอดยืมเงิน" style={{ color: '#000' }}>ยอดยืมเงิน</option>
-            <option value="ยอดคืนเงิน" style={{ color: '#000' }}>ยอดคืนเงิน</option>
-            <option value="ยอดค้างคืน" style={{ color: '#000' }}>ยอดค้างคืน</option>
-          </select>
+      <div className="bg-card animate-fade-in" style={{ position: 'relative', zIndex: 50, animationDelay: '0.6s', marginTop: '0', marginBottom: 'var(--spacing-xl)', padding: 'var(--spacing-lg)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-sm)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-md)', flexWrap: 'wrap', gap: '1rem' }}>
+          <h2 style={{ fontSize: '0.875rem', fontWeight: '600', margin: 0, color: 'var(--text-secondary)' }}>ตัวชี้วัดแนวโน้ม</h2>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'var(--bg-main)', padding: '0.4rem 0.75rem', borderRadius: 'var(--radius-full)', border: '1px solid var(--border-color)' }}>
+            <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>เส้นแนวโน้ม:</span>
+            <select
+              value={selectedMetric}
+              onChange={(e) => setSelectedMetric(e.target.value)}
+              style={{
+                background: 'transparent',
+                color: 'var(--text-primary)',
+                border: 'none',
+                outline: 'none',
+                fontWeight: '600',
+                fontSize: '1rem',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="ทั้งหมด" style={{ color: '#000' }}>ทั้งหมด</option>
+              <option value="ยอดเรียก" style={{ color: '#000' }}>ยอดเรียก</option>
+              <option value="ยอดเก็บ" style={{ color: '#000' }}>ยอดเก็บ</option>
+              <option value="ยอดค้าง" style={{ color: '#000' }}>ยอดค้าง</option>
+              <option value="ยอดเบิกเงิน" style={{ color: '#000' }}>ยอดเบิกเงิน</option>
+              <option value="ยอดยืมเงิน" style={{ color: '#000' }}>ยอดยืมเงิน</option>
+              <option value="ยอดคืนเงิน" style={{ color: '#000' }}>ยอดคืนเงิน</option>
+              <option value="ยอดค้างคืน" style={{ color: '#000' }}>ยอดค้างคืน</option>
+            </select>
+          </div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+          <div style={{ height: '320px', width: '100%' }}>
+            <ReactApexChart options={options} series={series} type="bar" height="100%" width="100%" />
+          </div>
+          <CustomLegend />
         </div>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
-        <div style={{ height: '320px', width: '100%' }}>
-          <ReactApexChart options={options} series={series} type="bar" height="100%" width="100%" />
-        </div>
-        <CustomLegend />
-      </div>
-    </div>
-      
+
       {/* Popup Modal */}
       {popupData && (
-        <div 
-          style={{ position: 'fixed', inset: 0, zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }} 
+        <div
+          style={{ position: 'fixed', inset: 0, zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}
           onClick={() => setPopupData(null)}
         >
-           <div 
+          <div
             ref={popupRef}
-            style={{ backgroundColor: '#f1f5f9', padding: '0.7rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xl)', width: '95%', maxWidth: '420px', maxHeight: '92vh', overflowY: 'auto', position: 'relative', animation: 'scaleIn 0.2s ease-out', border: '1px solid var(--border-color)' }} 
+            style={{ backgroundColor: '#f1f5f9', padding: '0.7rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xl)', width: '95%', maxWidth: '420px', maxHeight: '92vh', overflowY: 'auto', position: 'relative', animation: 'scaleIn 0.2s ease-out', border: '1px solid var(--border-color)' }}
             onClick={e => e.stopPropagation()}
           >
             <div style={{ position: 'absolute', top: '0.75rem', right: '0.75rem', display: 'flex', gap: '0.4rem' }} className="no-capture">
-              <button 
+              <button
                 onClick={handleCopy}
                 title="Copy Image"
                 style={{ background: 'var(--bg-main)', border: '1px solid var(--border-color)', borderRadius: '50%', cursor: 'pointer', color: 'var(--text-secondary)', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
@@ -349,7 +349,7 @@ export const CentralMoneyCharts = ({ data }) => {
               >
                 <i className="fa-regular fa-copy" style={{ fontSize: '14px' }}></i>
               </button>
-              <button 
+              <button
                 onClick={handleCapture}
                 title="Capture Screenshot"
                 style={{ background: 'var(--bg-main)', border: '1px solid var(--border-color)', borderRadius: '50%', cursor: 'pointer', color: 'var(--text-secondary)', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
@@ -358,7 +358,7 @@ export const CentralMoneyCharts = ({ data }) => {
               >
                 <i className="fa-solid fa-camera" style={{ fontSize: '14px' }}></i>
               </button>
-              <button 
+              <button
                 onClick={() => setPopupData(null)}
                 style={{ background: 'var(--bg-main)', border: '1px solid var(--border-color)', borderRadius: '50%', cursor: 'pointer', fontSize: '1rem', color: 'var(--text-secondary)', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
                 onMouseOver={(e) => { e.currentTarget.style.color = 'var(--accent-danger)'; e.currentTarget.style.borderColor = 'var(--accent-danger)'; }}
@@ -367,14 +367,14 @@ export const CentralMoneyCharts = ({ data }) => {
                 &times;
               </button>
             </div>
-            
-            <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '0.35rem', marginBottom: '0.5rem', paddingRight: '2.5rem' }}>
+
+            <div style={{ borderBottom: '1px dashed #cbd5e1', paddingBottom: '0.35rem', marginBottom: '0.5rem', paddingRight: '2.5rem' }}>
               <h3 className="capture-title" style={{ fontSize: '1.1rem', fontWeight: '800', marginBottom: '0.2rem', textTransform: 'uppercase', letterSpacing: '0.5px', background: 'var(--gradient-success)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', display: 'inline-block', textShadow: '0 2px 10px rgba(16, 185, 129, 0.2)' }}>CENTRAL MONEY (เงินกลาง)</h3>
               <div style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', fontWeight: '500' }}>
                 ข้อมูลประจำ: <span style={{ color: 'var(--accent-primary)', fontWeight: '600' }}>{popupData.label}</span>
               </div>
             </div>
-            
+
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               {members.filter(m => m.name !== 'ตัวแทน').map(m => {
                 const mCalled = popupData.rowData[`${m.name}_called`];
@@ -382,9 +382,9 @@ export const CentralMoneyCharts = ({ data }) => {
                 const mOutstanding = popupData.rowData[`${m.name}_outstanding`];
                 const mBorrowed = popupData.rowData[`${m.name}_borrowed`];
                 const mReturned = popupData.rowData[`${m.name}_returned`];
-                
+
                 if (mCalled === undefined && mCollected === undefined && mBorrowed === undefined) return null;
-                                return (
+                return (
                   <div key={m.name} style={{ paddingBottom: '0.4rem', borderBottom: '1px dashed var(--border-color)' }}>
                     <p style={{ fontWeight: '700', color: 'var(--text-primary)', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.95rem' }}>
                       <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--text-primary)', display: 'inline-block' }}></span>
@@ -392,24 +392,24 @@ export const CentralMoneyCharts = ({ data }) => {
                     </p>
                     {mCalled > 0 && (
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.35rem', fontSize: '0.8rem', paddingLeft: '0.75rem', marginBottom: '0.25rem' }}>
-                        <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}><span style={{ color: '#db2777', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดเรียก</span><span style={{fontWeight:'700', color:'#db2777'}}>{formatCurrency(mCalled)}</span></div>
-                        {mCollected !== undefined && <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}><span style={{ color: '#15803d', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดเก็บ</span><span style={{fontWeight:'700', color:'#15803d'}}>{formatCurrency(mCollected)}</span></div>}
-                        {mOutstanding !== undefined && <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}><span style={{ color: mOutstanding === 0 ? '#94a3b8' : '#dc2626', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดค้าง</span><span style={{fontWeight:'700', color: mOutstanding === 0 ? '#94a3b8' : '#dc2626'}}>{formatCurrency(mOutstanding)}</span></div>}
+                        <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}><span style={{ color: '#db2777', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดเรียก</span><span style={{ fontWeight: '700', color: '#db2777' }}>{formatCurrency(mCalled)}</span></div>
+                        {mCollected !== undefined && <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}><span style={{ color: '#15803d', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดเก็บ</span><span style={{ fontWeight: '700', color: '#15803d' }}>{formatCurrency(mCollected)}</span></div>}
+                        {mOutstanding !== undefined && <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}><span style={{ color: mOutstanding === 0 ? '#94a3b8' : '#dc2626', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดค้าง</span><span style={{ fontWeight: '700', color: mOutstanding === 0 ? '#94a3b8' : '#dc2626' }}>{formatCurrency(mOutstanding)}</span></div>}
                       </div>
                     )}
                     {(mBorrowed > 0 || mReturned > 0) && (
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.35rem', fontSize: '0.8rem', paddingLeft: '0.75rem' }}>
                         <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}>
                           <span style={{ color: '#6d28d9', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดยืม</span>
-                          <span style={{fontWeight:'700', color:'#6d28d9'}}>{formatCurrency(mBorrowed)}</span>
+                          <span style={{ fontWeight: '700', color: '#6d28d9' }}>{formatCurrency(mBorrowed)}</span>
                         </div>
                         <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}>
                           <span style={{ color: '#1d4ed8', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดคืน</span>
-                          <span style={{fontWeight:'700', color:'#1d4ed8'}}>{formatCurrency(mReturned)}</span>
+                          <span style={{ fontWeight: '700', color: '#1d4ed8' }}>{formatCurrency(mReturned)}</span>
                         </div>
                         <div style={{ background: '#f1f5f9', padding: '0.25rem 0.4rem', borderRadius: 'var(--radius-md)' }}>
                           <span style={{ color: (popupData.rowData[`${m.name}_outstandingReturn`] || 0) === 0 ? '#94a3b8' : '#ea580c', fontWeight: 'bold', display: 'block', fontSize: '0.6rem', marginBottom: '1px', opacity: 0.75 }}>ยอดค้างคืน</span>
-                          <span style={{fontWeight:'700', color: (popupData.rowData[`${m.name}_outstandingReturn`] || 0) === 0 ? '#94a3b8' : '#ea580c'}}>{formatCurrency(popupData.rowData[`${m.name}_outstandingReturn`] || 0)}</span>
+                          <span style={{ fontWeight: '700', color: (popupData.rowData[`${m.name}_outstandingReturn`] || 0) === 0 ? '#94a3b8' : '#ea580c' }}>{formatCurrency(popupData.rowData[`${m.name}_outstandingReturn`] || 0)}</span>
                         </div>
                       </div>
                     )}
@@ -417,39 +417,44 @@ export const CentralMoneyCharts = ({ data }) => {
                 );
               })}
             </div>
-            
-            <div style={{ marginTop: '0.25rem', background: '#f1f5f9', padding: '0.25rem 0.5rem', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 'bold', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>ยอดเรียกทั้งหมด:</span>
-                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: 'var(--accent-primary)' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 'bold', color: '#15803d', fontSize: '0.8rem' }}>ยอดคงเหลือสุทธิ:</span>
-                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: popupData.rowData.netBalance >= 0 ? '#15803d' : '#dc2626' }}>
-                  {formatCurrency(popupData.rowData.netBalance)}
-                </span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 'bold', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626', fontSize: '0.8rem' }}>ยอดค้างทั้งหมด:</span>
-                <span style={{ fontWeight: '800', fontSize: '0.8rem', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626' }}>{formatCurrency(popupData.rowData.totalOutstanding)}</span>
+
+            <div style={{ borderTop: '1px dashed #cbd5e1', paddingTop: '0.35rem', marginTop: '0.25rem' }}>
+              <p style={{ fontWeight: '700', color: 'var(--text-primary)', marginBottom: '0.2rem', fontSize: '0.85rem' }}>
+                ยอดรวมทั้งหมด
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.35rem', paddingLeft: '0.75rem' }}>
+                <div style={{ padding: '0.05rem 0.4rem', display: 'flex', flexDirection: 'column', gap: '0.05rem' }}>
+                  <span style={{ fontWeight: '600', color: '#db2777', fontSize: '0.58rem', lineHeight: 1.15, opacity: 0.85 }}>ยอดเรียกทั้งหมด</span>
+                  <span style={{ fontWeight: '800', fontSize: '0.75rem', lineHeight: 1.2, letterSpacing: '-0.01em', color: '#db2777' }}>{formatCurrency(popupData.rowData.totalTrend)}</span>
+                </div>
+                <div style={{ padding: '0.05rem 0.4rem', display: 'flex', flexDirection: 'column', gap: '0.05rem' }}>
+                  <span style={{ fontWeight: '600', color: popupData.rowData.netBalance >= 0 ? '#15803d' : '#dc2626', fontSize: '0.58rem', lineHeight: 1.15, opacity: 0.85 }}>ยอดคงเหลือสุทธิ</span>
+                  <span style={{ fontWeight: '800', fontSize: '0.75rem', lineHeight: 1.2, letterSpacing: '-0.01em', color: popupData.rowData.netBalance >= 0 ? '#15803d' : '#dc2626' }}>
+                    {formatCurrency(popupData.rowData.netBalance)}
+                  </span>
+                </div>
+                <div style={{ padding: '0.05rem 0.4rem', display: 'flex', flexDirection: 'column', gap: '0.05rem' }}>
+                  <span style={{ fontWeight: '600', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626', fontSize: '0.58rem', lineHeight: 1.15, opacity: 0.85 }}>ยอดค้างทั้งหมด</span>
+                  <span style={{ fontWeight: '800', fontSize: '0.75rem', lineHeight: 1.2, letterSpacing: '-0.01em', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626' }}>{formatCurrency(popupData.rowData.totalOutstanding)}</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       )}
       {toast.show && (
-        <div 
-          style={{ 
-            position: 'fixed', 
-            bottom: '2rem', 
-            left: '50%', 
-            transform: 'translateX(-50%)', 
-            backgroundColor: '#15803d', 
-            color: 'white', 
-            padding: '0.6rem 1.2rem', 
-            borderRadius: 'var(--radius-full)', 
-            boxShadow: 'var(--shadow-xl)', 
-            zIndex: 100000, 
+        <div
+          style={{
+            position: 'fixed',
+            bottom: '2rem',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            backgroundColor: '#15803d',
+            color: 'white',
+            padding: '0.6rem 1.2rem',
+            borderRadius: 'var(--radius-full)',
+            boxShadow: 'var(--shadow-xl)',
+            zIndex: 100000,
             fontSize: '0.9rem',
             fontWeight: '600',
             animation: 'scaleIn 0.2s ease-out',
