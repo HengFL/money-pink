@@ -159,6 +159,9 @@ export const CentralMoneyCharts = ({ data }) => {
     row.totalTrend = totalForMetric;
     row.netBalance = (cumulativeTotals.collected + cumulativeTotals.returned) - (cumulativeTotals.withdrawn + cumulativeTotals.borrowed);
     row.totalOutstanding = cumulativeTotals.outstanding;
+    row.totalWithdrawn = cumulativeTotals.withdrawn;
+    row.totalBorrowed = cumulativeTotals.borrowed;
+    row.totalOutstandingReturn = cumulativeTotals.outstandingReturn;
 
     return row;
   });
@@ -436,6 +439,18 @@ export const CentralMoneyCharts = ({ data }) => {
                 <div style={{ padding: '0.05rem 0.4rem', display: 'flex', flexDirection: 'column', gap: '0.05rem' }}>
                   <span style={{ fontWeight: '600', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626', fontSize: '0.58rem', lineHeight: 1.15, opacity: 0.85 }}>ยอดค้างทั้งหมด</span>
                   <span style={{ fontWeight: '800', fontSize: '0.75rem', lineHeight: 1.2, letterSpacing: '-0.01em', color: popupData.rowData.totalOutstanding === 0 ? '#94a3b8' : '#dc2626' }}>{formatCurrency(popupData.rowData.totalOutstanding)}</span>
+                </div>
+                <div style={{ padding: '0.05rem 0.4rem', display: 'flex', flexDirection: 'column', gap: '0.05rem' }}>
+                  <span style={{ fontWeight: '600', color: '#6d28d9', fontSize: '0.58rem', lineHeight: 1.15, opacity: 0.85 }}>ยอดเบิกทั้งหมด</span>
+                  <span style={{ fontWeight: '800', fontSize: '0.75rem', lineHeight: 1.2, letterSpacing: '-0.01em', color: '#6d28d9' }}>{formatCurrency(popupData.rowData.totalWithdrawn)}</span>
+                </div>
+                <div style={{ padding: '0.05rem 0.4rem', display: 'flex', flexDirection: 'column', gap: '0.05rem' }}>
+                  <span style={{ fontWeight: '600', color: '#1d4ed8', fontSize: '0.58rem', lineHeight: 1.15, opacity: 0.85 }}>ยอดยืมเงินทั้งหมด</span>
+                  <span style={{ fontWeight: '800', fontSize: '0.75rem', lineHeight: 1.2, letterSpacing: '-0.01em', color: '#1d4ed8' }}>{formatCurrency(popupData.rowData.totalBorrowed)}</span>
+                </div>
+                <div style={{ padding: '0.05rem 0.4rem', display: 'flex', flexDirection: 'column', gap: '0.05rem' }}>
+                  <span style={{ fontWeight: '600', color: popupData.rowData.totalOutstandingReturn === 0 ? '#94a3b8' : '#ea580c', fontSize: '0.58rem', lineHeight: 1.15, opacity: 0.85 }}>ยอดค้างคืนทั้งหมด</span>
+                  <span style={{ fontWeight: '800', fontSize: '0.75rem', lineHeight: 1.2, letterSpacing: '-0.01em', color: popupData.rowData.totalOutstandingReturn === 0 ? '#94a3b8' : '#ea580c' }}>{formatCurrency(popupData.rowData.totalOutstandingReturn)}</span>
                 </div>
               </div>
             </div>
