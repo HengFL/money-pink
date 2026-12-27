@@ -62,7 +62,7 @@ money-pink/
   * `วันที่สรุป` / `วันที่ทำ` (String: Date)
 
 ### 2. Central Money API
-* **Endpoint**: `https://script.google.com/macros/s/AKfycbxTd6QCvaTFiNSjbVicZKb_8bAw3VCjOOMwPlUtZ8hKmdllFcb30D5Azi0Iqj_XMpY/exec`
+* **Endpoint**: `https://script.google.com/macros/s/AKfycbzri191F8V1hAwuD2IQiUNFWsC2R_SMZTUtLaEVQEb1KzyVU0wH1Ek08jRVMiVRz7c/exec`
 * **JSON Properties**:
   * `source_year` (String)
   * `สมาชิก` (String)
